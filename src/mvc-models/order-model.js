@@ -52,9 +52,9 @@ const OrderModel = {
                     i.grade,
                     oi.quantity,
                     oi.unit_price,
-                    (oi.quantity * oi.unit_price) AS line_total
+                    (oi.quantity * oi.unit_price) AS total_price
                 FROM order_item oi
-                JOIN item i ON oi.item_id = i.id
+                LEFT JOIN item i ON oi.item_id = i.id
                 WHERE oi.order_id = ?
             `;
 
