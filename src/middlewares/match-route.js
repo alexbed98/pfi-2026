@@ -4,10 +4,11 @@
     car le module n'a pas de 'export default' 
 */
 import { testRoutes } from "#mvc-routes/test-routes.js";
+import { orderRoutes } from "#mvc-routes/order-routes.js";
 
 // Par simplicité nous rassemblons les groupe de routes en une seule variable
 const routes = [
-    ...testRoutes
+    ...testRoutes, ...orderRoutes
 ];
 
 const matchRoute = (req, res) => {
