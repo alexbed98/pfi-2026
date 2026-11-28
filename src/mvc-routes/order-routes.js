@@ -5,6 +5,17 @@ export const orderRoutes = [
     { 
         pattern: '/order', 
         method: 'GET', 
-        handler: OrderController.index }
+        handler: OrderController.index 
+    },
+    {
+        pattern: '/order/:id',
+        method: 'GET',
+        handler: OrderController.show
+    },
+    {
+        pattern: '/order',
+        method: 'POST',
+        handler: OrderController.create
+    }
     
 ];
