@@ -107,6 +107,44 @@ const OrderController = {
 
     },
 
+    destroy: async (req, res) => {
+
+        try {
+
+            const id = res.locals.url.params.id;
+
+            const success = await OrderModel.deleteById(id);
+
+            if (success) {
+                res.statusCode = 204;
+                res.removeHeader('Content-Type');
+                res.end();
+                return true;
+            }
+
+            res.statusCode = 404;
+            res.setHeader('Content-Type', 'text/plain');
+            res.end('Ressource does not exists');
+            return false;
+
+        } catch (err) {
+
+
+            if (err instanceof ErrorTypes.DatabaseError) {
+
+                res.statusCode = 503;
+                res.setHeader('Content-Type', 'text/plain');
+                res.end('Service Unavailable');
+                return false;
+
+            }
+
+            throw err;
+
+        }
+
+    },
+
 };
 
 export default OrderController;

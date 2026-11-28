@@ -100,6 +100,25 @@ const OrderModel = {
 
     },
 
+    deleteById: async (id) => {
+        
+        try{
+            
+            const orderId = Number(id);
+
+           await pool.query("DELETE FROM order_item WHERE id = ?", [orderId]);
+
+            const result = await pool.query("DELETE FROM \`order\` WHERE id = ?", [orderId]);
+
+            return result.affectedRows > 0;
+
+        } catch(err) {
+
+            handleDBError(err);
+            
+        }  
+    },  
+
 };
 
 export default OrderModel;
