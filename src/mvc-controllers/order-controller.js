@@ -3,6 +3,7 @@ import ErrorTypes from '#utils/error-types.js';
 import OrderModel from '#mvc-models/order-model.js';
 import OrderView from '#mvc-views/order-view.js';
 import PROBLEMS from '#configurations/problems.js';
+import parseBody from '#utils/parse-body.js';
 
 const OrderController = {
 
@@ -65,11 +66,15 @@ const OrderController = {
 
         try {
 
+            await parseBody(req, res);
+
             const data = res.locals.body;
 
-            data.id = await OrderModel.insertOne(data.user_id, data.status);
+            data.id = await OrderModel.insertOne(data.user_id, data.items);
 
-            ResponseManager.send(req, res, 201, OrderView.single(data));
+            const order = await OrderModel.selectById(data.id);
+
+            ResponseManager.send(req, res, 201, OrderView.single(order));
             return true;
 
         } catch (err) {
@@ -79,17 +84,6 @@ const OrderController = {
                 res.statusCode = 409;
                 res.setHeader('Content-Type', 'text/plain');
 
-                /* 
-                Si on veut accéder à data dans le catch, on doit le définir avant le try.
-
-                Avec l'appostrophe de type "backtick" (Template Literal ou Template String)
-                --> res.end(`Product with name '${data.name}' already exists.`);
-
-                Avec l'ancienne méthode par concaténation de chaînes
-                --> res.end("Product with name '" + data.name + "' already exists.");
-                */
-
-                // Sinon on peut accéder directement à res.locals pour récupérer le nom
                 res.end("Product with name '" + res.locals.body.name + "' already exists.");
                 return false;
 

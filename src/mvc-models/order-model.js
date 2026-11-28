@@ -69,17 +69,28 @@ const OrderModel = {
         }
     },
 
-    insertOne: async (user_id, status) => {
+    insertOne: async (userId, items) => {
 
         try {
 
-            const params = {
-                user_id,
-                status
-            };
+            const orderResult = await pool.query("INSERT INTO \`order\` (user_id) values (?)", [userId]);
 
-            const result = await pool.query("insert into order (user_id, status) values (:user_id, :status)", params);
-            return Number(result.insertId);
+            const orderId = Number(orderResult.insertId);
+
+            if (Array.isArray(items)) {
+                for (const item of items) {
+                    await pool.query(
+                        `INSERT INTO order_item (order_id, item_id, quantity, unit_price)
+                         SELECT ?, ?, ?, price FROM item WHERE id = ?`,
+                        [orderId, item.item_id, item.quantity, item.item_id]
+                    );
+                }
+            }
+            else {
+                console.log('item is not an array!');
+            }
+
+            return orderId;
 
         } catch(err) {
 
