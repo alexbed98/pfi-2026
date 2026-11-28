@@ -17,7 +17,7 @@
     "#services/*": "./src/services/*",
     "#tools": "./src/tools/index.js"
   },
-  "dependencies": {    
-    "mariadb": "^3.5.3"
+  "dependencies": {
+    "mariadb": "^3.5.5"
   }
 }

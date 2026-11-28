@@ -2,7 +2,13 @@ const TestView = {
 
     single: (single) => {
 
-        return { id : single.id };
+        return {
+            id: single.id,
+            name: single.name,
+            material: single.material,
+            picture: single.picture,
+            grade: single.grade
+        };
 
     }, 
 

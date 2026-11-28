@@ -9,9 +9,9 @@ const TestController = {
 
         try {
 
-            const test = await TestModel.selectAll();
+            const item = await TestModel.selectAll();
 
-            ResponseManager.send(req, res, 200, TestView.collection(test));
+            ResponseManager.send(req, res, 200, TestView.collection(item));
             return true;
 
             // ResponseManager.problem(req, res, PROBLEMS.SERVICE_UNAVAILABLE, 'Service Unavailable');
@@ -23,7 +23,33 @@ const TestController = {
         
         }        
 
-    }    
+    },
+    
+    show: async (req, res) => {
+
+        try {
+
+            const id = res.locals.url.params.id;
+
+            const product = await TestModel.selectById(id);
+            
+            if (product) {
+                ResponseManager.send(req, res, 200, TestView.single(product));
+                return true;
+            }
+
+            res.statusCode = 404;
+            res.setHeader('Content-Type', 'text/plain');
+            res.end('Ressouce does not exists');
+            return false;
+
+        } catch (err) {
+
+            throw err;
+            
+        }        
+        
+    },
 
 };
 
