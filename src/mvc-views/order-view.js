@@ -7,7 +7,8 @@ const OrderView = {
             id : order.id,
             userId: order.user_id,
             status: order.status,
-            time: order.time 
+            time: order.time,
+            items: order.items ?? []
         
         };
 

@@ -69,7 +69,7 @@ const OrderController = {
 
             data.id = await OrderModel.insertOne(data.user_id, data.status);
 
-            ResponseManager.send(req, res, 201, ProductView.single(data));
+            ResponseManager.send(req, res, 201, OrderView.single(data));
             return true;
 
         } catch (err) {

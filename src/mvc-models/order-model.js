@@ -37,12 +37,32 @@ const OrderModel = {
 
     selectById: async (id) => {
         try {
-            const params = {
-                id
-            };
+            const orderId = Number(id);
 
-            const [row] = await pool.query("SELECT * FROM \`order\` WHERE id = :id", params);
-            return row;
+            const [order] = await pool.query("SELECT * FROM \`order\` WHERE id = ?", [orderId]);
+            
+            if (!order) { return null };
+
+            const orderItems = `
+                SELECT
+                    oi.id AS order_item_id,
+                    oi.item_id,
+                    i.name,
+                    i.material,
+                    i.grade,
+                    oi.quantity,
+                    oi.unit_price,
+                    (oi.quantity * oi.unit_price) AS line_total
+                FROM order_item oi
+                JOIN item i ON oi.item_id = i.id
+                WHERE oi.order_id = ?
+            `;
+
+            const itemList = await pool.query(orderItems, [orderId]);
+
+            order.items = itemList;
+
+            return order;
         }
         catch (err) {
             handleDBError(err);
