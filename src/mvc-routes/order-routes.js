@@ -21,6 +21,11 @@ export const orderRoutes = [
         pattern: '/order/:id',
         method: 'DELETE',
         handler: OrderController.destroy
+    },
+    {
+        pattern: '/order/:id',
+        methos: 'PATCH',
+        handler: OrderController.modify
     }
     
 ];

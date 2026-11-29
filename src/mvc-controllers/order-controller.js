@@ -10,20 +10,42 @@ const OrderController = {
     index: async (req, res) => {
 
         try {
+            const allowedColumns = ['time'];
+            const allowedOrders = ['asc', 'desc'];
+            let sortData = {};
 
-            const order = await OrderModel.selectAll();
+            const query = res.locals.url.query ?? {};
 
-            ResponseManager.send(req, res, 200, OrderView.collection(order));
+            if (Object.hasOwn(query, 'sort') && allowedColumns.includes(query.sort)) {
+
+                const value = Object.hasOwn(query, 'order') && allowedOrders.includes(query.order) ? query.order : 'asc';
+                sortData[query.sort] = value;
+
+            }
+            else {
+                sortData = { time: 'desc' };
+            }
+
+            const orders = await OrderModel.selectAll(sortData);
+
+            ResponseManager.send(req, res, 200, OrderView.collection(orders));
+
             return true;
 
-            // ResponseManager.problem(req, res, PROBLEMS.SERVICE_UNAVAILABLE, 'Service Unavailable');
-            // return false;
-
         } catch (err) {
-            
+
+            if (err instanceof ErrorTypes.DatabaseError) {
+
+                res.statusCode = 503;
+                res.setHeader('Content-Type', 'text/plain');
+                res.end('Service Unavailable');
+                return false;
+
+            }
+
             throw err;
-        
-        }        
+
+        }
 
     },
 
@@ -144,6 +166,77 @@ const OrderController = {
         }
 
     },
+
+    modify: async (req, res) => {
+
+        try {
+
+            const id = res.locals.url.params.id;
+
+            await parseBody(req, res);
+            const data = res.locals.body;
+
+            // on défini la liste des données acceptées
+            const allowedFields = ['status'];
+
+            // on créé un nouvel objet avec juste les données acceptées
+            // on doit nettoyer les données car la requête SQL sera dynamique
+            const cleanData = allowedFields.reduce((acc, field) => {
+                if (Object.hasOwn(data, field)) {
+                    acc[field] = data[field];
+                }
+                return acc;
+            }, {});
+
+            // on s'assure qu'au moins une donnée est dans la liste
+            const valid = Object.keys(cleanData).some(key => allowedFields.includes(key));
+
+            if (valid) {
+                // validation ok
+
+                const success = await OrderModel.modifyById(id, cleanData);
+
+                if (success) {
+                    res.statusCode = 204;
+                    res.removeHeader('Content-Type');
+                    res.end();
+                    return true;
+                }
+
+                res.statusCode = 404;
+                res.setHeader('Content-Type', 'text/plain');
+                res.end('Ressource does not exists');
+                return false;
+
+            } else {
+                // 400
+
+                res.statusCode = 400;
+                res.setHeader('Content-Type', 'text/plain');
+                res.end("Fields are missing or values are invalid.");
+                return false;
+
+            }
+
+        } catch (err) {
+
+            // Something whent wrong with the database query. 
+            // Check the error code to determine what happened.
+
+            if (err instanceof ErrorTypes.DatabaseError) {
+
+                res.statusCode = 503;
+                res.setHeader('Content-Type', 'text/plain');
+                res.end('Service Unavailable');
+                return false;
+
+            }
+
+            throw err;
+
+        }
+
+    }
 
 };
 

@@ -5,7 +5,7 @@ import parseUrl from '#middlewares/parse-url.js';
 import matchRoute from '#middlewares/match-route.js';
 import { middlewarePipeline } from '#tools';
 
-const PORT = 3000;
+const PORT = 3010;
 
 const server = http.createServer();
 

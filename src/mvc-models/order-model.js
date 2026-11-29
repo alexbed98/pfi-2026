@@ -7,10 +7,6 @@ const OrderModel = {
 
         try {
 
-            sortData = {
-                time: 'desc',
-            }
-
             let orderBy = '';
             const sort = [];
 
