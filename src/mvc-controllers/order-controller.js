@@ -178,6 +178,7 @@ const OrderController = {
 
             // on défini la liste des données acceptées
             const allowedFields = ['status'];
+            const allowedStatus = ['pending', 'on hold'];
 
             // on créé un nouvel objet avec juste les données acceptées
             // on doit nettoyer les données car la requête SQL sera dynamique
@@ -189,7 +190,8 @@ const OrderController = {
             }, {});
 
             // on s'assure qu'au moins une donnée est dans la liste
-            const valid = Object.keys(cleanData).some(key => allowedFields.includes(key));
+            const valid = Object.keys(cleanData).some(key => allowedFields.includes(key))
+                && allowedStatus.includes(cleanData.status);
 
             if (valid) {
                 // validation ok

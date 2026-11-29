@@ -113,7 +113,33 @@ const OrderModel = {
             handleDBError(err);
             
         }  
-    },  
+    },
+
+    modifyById: async (id, data) => {
+
+        const params = {
+            id,
+            ...data
+        };
+
+        try {
+
+            const fields = Object.entries(data)
+            .map(([key]) => `${key} = :${key}`)
+            .join(', ');
+
+            const query = "UPDATE \`order\` set " + fields  + " where id = :id";
+            
+            const result = await pool.query(query, params);
+            return result.affectedRows > 0;        
+
+        } catch(err) {
+
+            handleDBError(err);
+
+        }  
+
+    },
 
 };
 

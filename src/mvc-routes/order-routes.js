@@ -24,7 +24,7 @@ export const orderRoutes = [
     },
     {
         pattern: '/order/:id',
-        methos: 'PATCH',
+        method: 'PATCH',
         handler: OrderController.modify
     }
     
