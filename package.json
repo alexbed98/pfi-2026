@@ -16,7 +16,10 @@
     "#mvc-views/*": "./src/mvc-views/*",
     "#services/*": "./src/services/*",
     "#tools": "./src/tools/index.js",
-    "#utils/*": "./src/utils/*"
+    "#utils/*": "./src/utils/*",
+    "#infrastructure/*": "./src/infrastructure/*",
+    "#configs": "./src/configs/index.js",
+    "#configs/*": "./src/configs"
   },
   "dependencies": {
     "mariadb": "^3.5.5"
