@@ -1,4 +1,8 @@
 const authorizeUser = async (req, res) => {
+
+    // console.log('path:', req.url, 'route:', res.locals.route);
+
+    if (Object.hasOwn(res.locals.route, 'authentication') && !res.locals.route.authentication) return true;
       
     if (!res.locals.user) {
 

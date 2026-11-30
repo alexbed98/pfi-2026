@@ -5,10 +5,12 @@
 */
 import { testRoutes } from "#mvc-routes/test-routes.js";
 import { orderRoutes } from "#mvc-routes/order-routes.js";
+import { orderRoutesV2 } from "#mvc-routes/order-routes-v2.js";
+import { apiRoutes } from "#mvc-routes/api-routes.js";
 
 // Par simplicité nous rassemblons les groupe de routes en une seule variable
 const routes = [
-    ...testRoutes, ...orderRoutes
+    ...testRoutes, ...orderRoutes, ...apiRoutes, ...orderRoutesV2
 ];
 
 const matchRoute = (req, res) => {
