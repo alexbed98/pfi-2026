@@ -7,12 +7,20 @@ const OrderView = {
             id : order.id,
             userId: order.user_id,
             status: order.status,
-            time: order.time,
-            items: order.items ?? []
+            time: order.time
         
         };
 
     }, 
+
+    show: (order) => {
+
+        return {
+            ...OrderView.single(order),
+            items: order.items ?? []
+        };
+
+    },
 
     collection: (orders) => {
 

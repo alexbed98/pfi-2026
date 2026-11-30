@@ -27,10 +27,10 @@ const OrderControllerV2 = {
 
             const orders = await OrderModel.selectAll(sortData);
 
-            ResponseManager.send(req, res, 200, 
+            ResponseManager.send(req, res, 200,
                 OrderViewV2.collection(orders),
                 {
-                    'Content-Type' : 'application/hal+json'
+                    'Content-Type': 'application/hal+json'
                 }
             );
 
@@ -62,7 +62,13 @@ const OrderControllerV2 = {
             const order = await OrderModel.selectById(id);
 
             if (order) {
-                ResponseManager.send(req, res, 200, OrderViewV2.single(order));
+                ResponseManager.send(req, res, 200,
+                    OrderViewV2.show(order),
+                    {
+                        'Content-Type': 'application/hal+json'
+                    }
+                );
+
                 return true;
             }
 

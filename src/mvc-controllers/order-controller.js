@@ -58,7 +58,7 @@ const OrderController = {
             const order = await OrderModel.selectById(id);
 
             if (order) {
-                ResponseManager.send(req, res, 200, OrderView.single(order));
+                ResponseManager.send(req, res, 200, OrderView.show(order));
                 return true;
             }
 
@@ -96,7 +96,7 @@ const OrderController = {
 
             const order = await OrderModel.selectById(data.id);
 
-            ResponseManager.send(req, res, 201, OrderView.single(order));
+            ResponseManager.send(req, res, 201, OrderView.show(order));
             return true;
 
         } catch (err) {

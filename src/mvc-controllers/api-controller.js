@@ -14,9 +14,9 @@ const ApiController = {
                     href : '/'
                 },
 
-                products : {
-                    href : '/v2/products',
-                    title: 'Manage products'
+                orders : {
+                    href : '/v2/order',
+                    title: 'Manage orders'
                 }
 
             };

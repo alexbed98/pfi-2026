@@ -8,15 +8,30 @@ const OrderViewV2 = {
             userId: order.user_id,
             status: order.status,
             time: order.time,
-            items: order.items ?? []
+            _links: { 
+                self: { href : `/v2/order/${order.id}` }
+            }
         
         };
 
-    }, 
+    },
+
+    show: (order) => {
+
+        return {
+
+            ...OrderViewV2.single(order),
+            items: order.items ?? [],
+            _links: {
+                self: { href: `/v2/order/${order.id}` },
+                collection: { href: `/v2/order` }
+            }
+
+        };
+
+    },
 
     collection: (orders) => {
-
-        orders.map(OrderViewV2.single);
 
         return {
 
