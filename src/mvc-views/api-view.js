@@ -18,8 +18,7 @@ const ApiView = {
 
         const result = {
             _links : {},
-            name : 'api.pfi.com',
-            version : '1.0.0'
+            name : 'api.pfi.com'
         };
 
         Object.entries(collections).forEach( ([key, value]) => {
