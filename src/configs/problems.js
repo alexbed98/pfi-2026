@@ -1,4 +1,4 @@
-const BASE_URL = 'http//api.rental-fleet.com/errors';
+const BASE_URL = 'http//api.pfi.com/errors';
 
 export const PROBLEMS = Object.freeze({
 
