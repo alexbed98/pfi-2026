@@ -1,9 +1,10 @@
 import http from 'node:http';
-
 import setDefaultHeaders from '#middlewares/set-default-headers.js';
 import parseUrl from '#middlewares/parse-url.js';
 import matchRoute from '#middlewares/match-route.js';
 import { middlewarePipeline } from '#tools';
+import validateJWTCookie from '#middlewares/validate-jwt-cookie.js'
+import authorizeUser from '#middlewares/authorize-user.js';
 
 const PORT = 3000;
 
@@ -23,7 +24,9 @@ server.on('request', async (req, res) => {
             [
                 setDefaultHeaders,
                 parseUrl,
-                matchRoute
+                matchRoute,
+                validateJWTCookie,
+                authorizeUser,
             ]
         )) return;        
           

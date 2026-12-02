@@ -3,11 +3,13 @@
     quels éléments du module sont sélectionnés
     car le module n'a pas de 'export default' 
 */
-import { testRoutes } from "#mvc-routes/test-routes.js";
+import { testRoutes } from "#mvc-routes/item-routes.js";
+import { authRoutes } from "../mvc-routes/auth-routes.js";
 
 // Par simplicité nous rassemblons les groupe de routes en une seule variable
 const routes = [
-    ...testRoutes
+    ...testRoutes,
+    ...authRoutes
 ];
 
 const matchRoute = (req, res) => {
