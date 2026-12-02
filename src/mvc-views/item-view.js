@@ -1,23 +1,24 @@
-const TestView = {
+const ItemView = {
 
     single: (single) => {
 
         return {
             id: single.id,
             name: single.name,
-            material: single.material,
+            category: single.category,
             picture: single.picture,
-            grade: single.grade
+            grade: single.grade,
+            price: single.price,
         };
 
     }, 
 
     collection: (tests) => {
 
-        return tests.map(TestView.single);
+        return tests.map(ItemView.single);
 
     }
 
 };
 
-export default TestView;
+export default ItemView;

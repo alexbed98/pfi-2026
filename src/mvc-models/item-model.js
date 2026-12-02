@@ -1,15 +1,37 @@
 import pool from '#services/db.js';
 import { handleDBError } from '#tools';
 
-const TestModel = {
+const ItemModel = {
 
-    selectAll: async () => {
+    selectAll: async (filterData, sortData) => {
 
         try {
 
-            const query = `SELECT * from item`;
+            let orderBy = '';
+            const sort = [];
 
-            const rows = await pool.query(query);
+            let where = '';
+            const filter = [];
+
+            for (const [key, value] of Object.entries(sortData)) {
+                sort.push(key + ' ' + value.toUpperCase());
+            }
+
+            if(Object.entries(sort).length > 0) {
+                orderBy = ' ORDER BY ' + sort.join(', ');
+            }
+
+            for (const [key, value] of Object.entries(filterData)) {
+                filter.push(key + ' = :' + key);
+            }
+
+            if (filter.length > 0) {
+                where = ' WHERE ' + filter.join(' AND ');
+            }
+
+            const query = `SELECT * from item` + where + orderBy;
+
+            const rows = await pool.query(query, filterData);
             
             return rows;
 
@@ -52,7 +74,7 @@ const TestModel = {
             };
 
             // const [row] = va extraire la première ligne avec les données
-            const [row] = await pool.query("SELECT id, name, material, picture, grade, price FROM item WHERE id = :id", params);
+            const [row] = await pool.query("SELECT id, name, category, picture, grade, price FROM item WHERE id = :id", params);
             return row; // MariaDB retourne un tableau de résultats
 
         } catch(err) {
@@ -62,19 +84,19 @@ const TestModel = {
         }  
     },
 
-    insertOne: async (name, material, picture, grade, price) => {
+    insertOne: async (name, category, picture, grade, price) => {
 
         try {
 
             const params = {
                 name,
-                material,
+                category,
                 picture,
                 grade,
                 price
             };
 
-            const result = await pool.query("insert into item (name, material, picture, grade, price) values (:name, :material, :picture, :grade, :price)", params);
+            const result = await pool.query("insert into item (name, category, picture, grade, price) values (:name, :category, :picture, :grade, :price)", params);
             return Number(result.insertId);        
 
         } catch(err) {
@@ -104,20 +126,20 @@ const TestModel = {
         }  
     }, 
 
-    updateById: async (id, name, material, picture, grade, price) => {
+    updateById: async (id, name, category, picture, grade, price) => {
 
         try {
 
             const params = {
                 id,
                 name,
-                material,
+                category,
                 picture,
                 grade,
                 price                
             };
 
-            const result = await pool.query("update item set name = :name, material = :material, picture = :picture, grade = :grade, price = :price where id = :id", params);
+            const result = await pool.query("update item set name = :name, category = :category, picture = :picture, grade = :grade, price = :price where id = :id", params);
             return result.affectedRows > 0;             
 
         } catch(err) {
@@ -156,4 +178,4 @@ const TestModel = {
 
 };
 
-export default TestModel;
+export default ItemModel;
