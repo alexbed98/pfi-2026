@@ -1,17 +1,16 @@
-import ResponseManager from '#utils/response-magager.js';
-import { PROBLEMS } from '#configs';
+import ResponseManager from '../tools/response-manager.js';
+import  PROBLEMS  from '../configurations/problems.js';
 
 const authorizeUser = async (req, res) => {
-
-    // console.log('path:', req.url, 'route:', res.locals.route);
-
+    
     if (Object.hasOwn(res.locals.route, 'authentication') && !res.locals.route.authentication) return true;
-      
+
     if (!res.locals.user) {
 
-        res.statusCode = 401;
-        res.setHeader('Content-Type', 'text/plain'); 
-        res.end('The client must authenticate.');
+        ResponseManager.problem(req, res, PROBLEMS.UNAUTHORIZED, 
+            'The client must authenticate.'
+        );
+                
         return false;
 
     }
