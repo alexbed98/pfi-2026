@@ -1,5 +1,5 @@
-import pool from '../services/db.js';
-import { handleDBError } from '../tools/handle-db-errors.js';
+import pool from '#infrastructure/db.js';
+import { handleDBError } from '#utils/handle-db-errors.js';
 
 const UserModel = {
 
@@ -39,8 +39,8 @@ const UserModel = {
             handleDBError(err);
             
         }  
-    },    
-    
+    },
+
 };
 
 export default UserModel;

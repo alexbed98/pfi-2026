@@ -1,0 +1,3 @@
+CLIENT (Metal-Core)
+Key to client:api_sk_dev_iBgfboahjQkdEAhtZeuT_NaVawC3c2I47UWEGuOaxIQ
+hash to db :877791e9466b2ff1e175bd9a8b62802153571633fc0a4c1be5e94d29202bdd1b
