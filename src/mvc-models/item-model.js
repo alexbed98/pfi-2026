@@ -46,29 +46,6 @@ const ItemModel = {
         
         try{
             
-            /* 
-                
-                En JS, si on construit un objet en ne passant que des variables, ça va créer des attributs
-                ayant le nom de la variable et la valeur de la variable. C'est simplement un racouci.
-
-                const params = {
-                    id : id
-                };
-
-                Même chose que
-
-                const params = {
-                    id
-                };
-
-                On peut même combiner les ajout automatiques et manuels
-
-                const params = {
-                id,
-                name : "Bob"
-            };
-
-            */
             const params = {
                 id
             };

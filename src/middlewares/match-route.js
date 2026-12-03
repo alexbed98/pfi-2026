@@ -1,18 +1,12 @@
-/*
-    Dans cet exemple d'import, les accolades { } servent à mentionner 
-    quels éléments du module sont sélectionnés
-    car le module n'a pas de 'export default' 
-*/
-import { testRoutes } from "#mvc-routes/test-routes.js";
 import { orderRoutes } from "#mvc-routes/order-routes.js";
 import { orderRoutesV2 } from "#mvc-routes/order-routes-v2.js";
 import { apiRoutes } from "#mvc-routes/api-routes.js";
-import { testRoutes } from "#mvc-routes/item-routes.js";
+import { itemRoutes } from "#mvc-routes/item-routes.js";
 import { authRoutes } from "../mvc-routes/auth-routes.js";
 
 // Par simplicité nous rassemblons les groupe de routes en une seule variable
 const routes = [
-    ...testRoutes, ...orderRoutes, ...apiRoutes, ...orderRoutesV2, ...testRoutes, ...authRoutes
+    ...itemRoutes, ...orderRoutes, ...apiRoutes, ...orderRoutesV2, ...authRoutes
 ]
 
 const matchRoute = (req, res) => {

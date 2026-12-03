@@ -6,7 +6,7 @@ import validateKey from '#middlewares/validate-key.js';
 import authorizeUser from '#middlewares/authorize-user.js';
 import { middlewarePipeline } from '#tools';
 import validateJWTCookie from '#middlewares/validate-jwt-cookie.js'
-import authorizeUser from '#middlewares/authorize-user.js';
+
 
 const PORT = 3010;
 
