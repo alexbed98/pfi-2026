@@ -31,7 +31,7 @@ export const UPLOAD_ALLOWED_TYPES = [MIME_TYPES.JPEG, MIME_TYPES.PNG, MIME_TYPES
 
 export const JWT_COOKIE_PARAMS = Object.freeze({
     name: 'token',
-    expire:  60 // modifier à 60 secondes pour me donner le temps de tester.
+    expire:  60 // en secondes
 });
 
 export const REDIS_KEYS = Object.freeze({

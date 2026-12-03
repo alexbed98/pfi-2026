@@ -37,7 +37,7 @@ const Validator = {
 
             if (rule.type === VALIDATOR_TYPES.FLOAT) {
                 value = Number(value);
-                if (!Number.isFinite(value) || Number.isInteger(value)) {
+                if (!Number.isFinite(value)) {
                     Validator.addError(Validator.errors, field, VALIDATOR_TYPES.FLOAT, false);
                 }
             }

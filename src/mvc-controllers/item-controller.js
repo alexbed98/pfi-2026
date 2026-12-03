@@ -21,8 +21,6 @@ const ItemController = {
 
             const allowedCategories = ['Acier', 'Aluminium', 'Cuivre'];
             let filterData = {};
-            
-            
 
             const query = res.locals.url.query ?? {};
             
