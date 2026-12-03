@@ -1,8 +1,8 @@
-import { ResponseManager } from '#tools';
+import { ResponseManager } from '#utils';
 import ErrorTypes from '#utils/error-types.js';
 import OrderModel from '#mvc-models/order-model.js';
 import OrderViewV2 from '#mvc-views/order-view-v2.js';
-import PROBLEMS from '#configurations/problems.js';
+import PROBLEMS from '#configs/problems.js';
 
 const OrderControllerV2 = {
 

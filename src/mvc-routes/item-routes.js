@@ -1,5 +1,5 @@
 import ItemController from '#mvc-controllers/item-controller.js';
-import { ROLES } from '#configurations/constant.js';
+import { ROLES } from '#configs/constant.js';
 
 export const itemRoutes = [
 

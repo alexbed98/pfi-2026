@@ -1,5 +1,5 @@
 import pool from '#services/db.js';
-import { handleDBError } from '#tools';
+import { handleDBError } from '#utils';
 
 const OrderModel = {
 

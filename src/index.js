@@ -4,7 +4,7 @@ import parseUrl from '#middlewares/parse-url.js';
 import matchRoute from '#middlewares/match-route.js';
 import validateKey from '#middlewares/validate-key.js';
 import authorizeUser from '#middlewares/authorize-user.js';
-import { middlewarePipeline } from '#tools';
+import { middlewarePipeline } from '#utils';
 import validateJWTCookie from '#middlewares/validate-jwt-cookie.js'
 
 
