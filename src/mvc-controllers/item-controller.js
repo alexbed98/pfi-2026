@@ -1,13 +1,13 @@
 import { ResponseManager, ErrorTypes  } from '#utils';
 import ItemModel from '#mvc-models/item-model.js';
 import ItemView from '#mvc-views/item-view.js';
-import PROBLEMS from '#confs/problems.js';
+import { PROBLEMS } from '#configs/problems.js';
 import { parseMultipart } from '#utils';
 import { FileManager } from '#utils';
-import { UPLOAD_LIMIT, UPLOAD_ALLOWED_TYPES } from '#configs/constant.js';
+import { UPLOAD_LIMIT, UPLOAD_ALLOWED_TYPES } from '#configs/constants.js';
 import { FOLDERS } from '#configs/folders.js';
 import Validator from '../utils/validator.js';
-import { VALIDATOR_TYPES } from '../configs/constant.js';
+import { VALIDATOR_TYPES } from '../configs/constants.js';
 
 const ItemController = {
 

@@ -1,4 +1,4 @@
-import ErrorTypes from "#utils/error-types.js";
+import { ErrorTypes } from "#utils/error-types.js";
 import { DB_ERROR_CODES } from "#configs";
 
 export function handleDBError(err) {

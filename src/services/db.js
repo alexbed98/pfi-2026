@@ -1,5 +1,5 @@
 import { createPool } from 'mariadb';
-import DB_CONFIG from '#configs/env.js';
+import { DB_CONFIG } from '#configs/env.js';
 
 const pool = createPool({
      host: DB_CONFIG.host,

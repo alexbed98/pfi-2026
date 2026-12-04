@@ -1,6 +1,6 @@
 /* Custom error types */
 
-const ErrorTypes = {
+export const ErrorTypes = {
 
     // Database
 
@@ -22,4 +22,3 @@ const ErrorTypes = {
 
 }
 
-export default ErrorTypes;

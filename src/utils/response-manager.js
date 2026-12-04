@@ -1,4 +1,4 @@
-const ResponseManager = {
+export const ResponseManager = {
 
     send: (req, res, status, data, extraHeaders = {}) => {
 
@@ -41,6 +41,4 @@ const ResponseManager = {
     }, 
 
 };
-
-export default ResponseManager;
 

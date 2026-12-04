@@ -1,8 +1,7 @@
 import { ResponseManager } from '#utils';
-import ErrorTypes from '#utils/error-types.js';
+import { ErrorTypes } from '#utils/error-types.js';
 import OrderModel from '#mvc-models/order-model.js';
 import OrderView from '#mvc-views/order-view.js';
-import PROBLEMS from '#configs/problems.js';
 import parseBody from '#utils/parse-body.js';
 
 const OrderController = {

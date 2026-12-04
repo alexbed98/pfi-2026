@@ -1,6 +1,6 @@
-import { JWT_COOKIE_PARAMS } from "../configs/constant.js";
+import { JWT_COOKIE_PARAMS } from "../configs/constants.js";
 import { JWT_CONFIG } from '../configs/env.js';
-import  PROBLEMS  from '../configs/problems.js';
+import  { PROBLEMS }  from '../configs/problems.js';
 import AuthenticationManager from "../utils/authentication-manager.js";
 import { ResponseManager } from "../utils/response-manager.js";
 

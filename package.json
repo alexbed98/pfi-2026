@@ -18,7 +18,7 @@
     "#utils/*": "./src/utils/*",
     "#infrastructure/*": "./src/infrastructure/*",
     "#configs": "./src/configs/index.js",
-    "#configs/*": "./src/configs"
+    "#configs/*": "./src/configs/*"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",

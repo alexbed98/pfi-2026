@@ -1,4 +1,4 @@
-import ResponseManager from '#utils/response-magager.js';
+import { ResponseManager } from '#utils/response-manager.js';
 import ApiView from '#mvc-views/api-view.js';
 
 const ApiController = {

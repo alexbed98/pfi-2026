@@ -1,5 +1,5 @@
-import ResponseManager from '../utils/response-manager.js';
-import  PROBLEMS  from '../configs/problems.js';
+import { ResponseManager } from '../utils/response-manager.js';
+import  { PROBLEMS }  from '../configs/problems.js';
 
 const authorizeUser = async (req, res) => {
     

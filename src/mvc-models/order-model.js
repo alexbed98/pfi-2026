@@ -44,7 +44,7 @@ const OrderModel = {
                     oi.id AS order_item_id,
                     oi.item_id,
                     i.name,
-                    i.material,
+                    i.category,
                     i.grade,
                     oi.quantity,
                     oi.unit_price,
